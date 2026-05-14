@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seu Nome | Designer & Ilustrador</title>
+  <meta name="description" content="Portfólio de design e ilustração." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Instrument+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Reset & Base ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F8F6F1;
+      --bg2: #F0EDE5;
+      --ink: #1A1916;
+      --ink2: #6B6860;
+      --ink3: #A8A59E;
+      --line: rgba(26,25,22,0.12);
+      --accent: #C4A882;
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body: 'Instrument Sans', sans-serif;
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+      --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    ::selection { background: var(--accent); color: var(--bg); }
+
+    img { display: block; max-width: 100%; }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── Custom cursor ────────────────────────────── */
+    .cursor {
+      position: fixed;
+      top: 0; left: 0;
+      width: 10px; height: 10px;
+      background: var(--ink);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s var(--ease), width 0.25s var(--ease), height 0.25s var(--ease), background 0.25s;
+    }
+    .cursor.grow {
+      width: 40px; height: 40px;
+      background: transparent;
+      border: 1px solid var(--ink);
+    }
+    body { cursor: none; }
+    a, button, [data-filter] { cursor: none; }
+
+    /* ── Navigation ───────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 3rem;
+      height: 64px;
+      background: var(--bg);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    nav.scrolled { border-color: var(--line); }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 400;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--ink2);
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 0; height: 1px;
+      background: var(--ink);
+      transition: width 0.3s var(--ease);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .lang-btn {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--ink3);
+      background: none;
+      border: none;
+      padding: 4px 8px;
+      border-radius: 3px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .lang-btn.active { color: var(--ink); background: var(--bg2); }
+    .lang-btn:hover { color: var(--ink); }
+
+    /* ── Scroll reveal ────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── Hero ─────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 3rem 5rem;
+      position: relative;
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--ink3);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hero-tag::before {
+      content: '';
+      width: 32px; height: 1px;
+      background: var(--ink3);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(52px, 8vw, 96px);
+      font-weight: 300;
+      line-height: 1.0;
+      letter-spacing: -2px;
+      margin-bottom: 2.5rem;
+      max-width: 900px;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--ink2);
+    }
+
+    .hero-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      color: var(--ink2);
+      max-width: 380px;
+      line-height: 1.8;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 12px 24px;
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      border-radius: 0;
+      transition: background 0.25s, color 0.25s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--ink); color: var(--bg); }
+    .btn.filled { background: var(--ink); color: var(--bg); }
+    .btn.filled:hover { background: transparent; color: var(--ink); }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--ink3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-scroll::after {
+      content: '';
+      width: 1px;
+      height: 40px;
+      background: var(--ink3);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0%, 100% { transform: scaleY(1); opacity: 1; }
+      50% { transform: scaleY(0.3); opacity: 0.3; }
+    }
+
+    /* ── Section base ─────────────────────────────── */
+    section {
+      padding: 6rem 3rem;
+    }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--ink3);
+      margin-bottom: 3rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-label::before {
+      content: '';
+      width: 24px; height: 1px;
+      background: var(--ink3);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      margin-bottom: 2rem;
+    }
+
+    /* ── About ────────────────────────────────────── */
+    #about {
+      background: var(--bg2);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+    .about-text p {
+      font-size: 15px;
+      color: var(--ink2);
+      margin-bottom: 1rem;
+      line-height: 1.9;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .skill-group h4 {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--ink3);
+      margin-bottom: 0.75rem;
+    }
+    .skill-group ul { list-style: none; }
+    .skill-group li {
+      font-size: 13px;
+      color: var(--ink2);
+      padding: 5px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .skill-group li::before {
+      content: '';
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ── Cases Carousel ───────────────────────────── */
+    #cases {
+      overflow: hidden;
+      padding-left: 3rem;
+      padding-right: 0;
+    }
+
+    .cases-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 3rem;
+      padding-right: 3rem;
+    }
+
+    .carousel-controls {
+      display: flex;
+      gap: 8px;
+    }
+    .carousel-btn {
+      width: 44px; height: 44px;
+      border: 1px solid var(--line);
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: var(--ink);
+      transition: border-color 0.2s, background 0.2s;
+      border-radius: 0;
+    }
+    .carousel-btn:hover { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+
+    .carousel-track-wrap { overflow: hidden; }
+    .carousel-track {
+      display: flex;
+      gap: 1.5rem;
+      transition: transform 0.6s var(--ease);
+    }
+
+    .case-card {
+      flex: 0 0 calc(50% - 0.75rem);
+      cursor: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .case-img {
+      width: 100%;
+      aspect-ratio: 16/10;
+      overflow: hidden;
+      background: var(--bg2);
+      position: relative;
+    }
+
+    .case-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease);
+    }
+    .case-card:hover .case-img img { transform: scale(1.04); }
+
+    .case-img-placeholder {
+      width: 100%; height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 80px;
+      font-weight: 300;
+      color: var(--line);
+      transition: transform 0.6s var(--ease);
+    }
+    .case-card:hover .case-img-placeholder { transform: scale(1.04); }
+
+    .case-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(26,25,22,0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+    }
+    .case-card:hover .case-overlay { background: rgba(26,25,22,0.3); }
+
+    .case-overlay-btn {
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 0.3s, transform 0.3s;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      border: none;
+    }
+    .case-card:hover .case-overlay-btn { opacity: 1; transform: scale(1); }
+
+    .case-meta {
+      padding: 1rem 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .case-category {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--ink3);
+    }
+    .case-year { font-size: 12px; color: var(--ink3); }
+    .case-name {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: -0.3px;
+      margin-top: 0.25rem;
+    }
+
+    /* ── Portfolio gallery ────────────────────────── */
+    .filter-bar {
+      display: flex;
+      gap: 0;
+      margin-bottom: 3rem;
+      border: 1px solid var(--line);
+      width: fit-content;
+    }
+    [data-filter] {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 9px 20px;
+      background: transparent;
+      border: none;
+      color: var(--ink3);
+      transition: background 0.2s, color 0.2s;
+      position: relative;
+    }
+    [data-filter]:not(:last-child) { border-right: 1px solid var(--line); }
+    [data-filter].active { background: var(--ink); color: var(--bg); }
+    [data-filter]:hover:not(.active) { background: var(--bg2); color: var(--ink); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      cursor: none;
+      transition: opacity 0.4s, transform 0.4s;
+    }
+    .gallery-item.hidden { opacity: 0; pointer-events: none; transform: scale(0.95); }
+
+    .gallery-thumb {
+      width: 100%;
+      aspect-ratio: 1;
+      background: var(--bg2);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gallery-thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s var(--ease);
+    }
+    .gallery-item:hover .gallery-thumb img { transform: scale(1.06); }
+
+    .gallery-thumb-placeholder {
+      width: 100%; height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 48px;
+      font-weight: 300;
+      color: rgba(26,25,22,0.15);
+      transition: transform 0.5s var(--ease);
+    }
+    .gallery-item:hover .gallery-thumb-placeholder { transform: scale(1.06); }
+
+    .gallery-hover {
+      position: absolute;
+      inset: 0;
+      background: rgba(26,25,22,0.5);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .gallery-item:hover .gallery-hover { opacity: 1; }
+
+    .gallery-hover-btn {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(248,246,241,0.6);
+      background: transparent;
+      color: var(--bg);
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .gallery-hover-btn:hover { background: var(--bg); color: var(--ink); }
+
+    .gallery-info {
+      padding: 0.75rem 0 0;
+    }
+    .gallery-name {
+      font-size: 14px;
+      font-weight: 400;
+      margin-bottom: 2px;
+    }
+    .gallery-cat {
+      font-size: 11px;
+      color: var(--ink3);
+      letter-spacing: 0.5px;
+    }
+
+    /* ── Lightbox ─────────────────────────────────── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(26,25,22,0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .lightbox.open { opacity: 1; pointer-events: all; }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 90vw;
+      max-height: 85vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-img {
+      max-width: 80vw;
+      max-height: 80vh;
+      object-fit: contain;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .lightbox-img.loaded { opacity: 1; }
+
+    .lightbox-placeholder {
+      width: 640px;
+      height: 400px;
+      background: rgba(248,246,241,0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 120px;
+      font-weight: 300;
+      color: rgba(248,246,241,0.15);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 2rem; right: 2rem;
+      width: 44px; height: 44px;
+      border: 1px solid rgba(248,246,241,0.3);
+      background: transparent;
+      color: var(--bg);
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .lightbox-close:hover { border-color: var(--bg); background: rgba(248,246,241,0.1); }
+
+    .lightbox-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px; height: 48px;
+      border: 1px solid rgba(248,246,241,0.3);
+      background: transparent;
+      color: var(--bg);
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .lightbox-nav:hover { border-color: var(--bg); background: rgba(248,246,241,0.1); }
+    .lightbox-prev { left: 2rem; }
+    .lightbox-next { right: 2rem; }
+
+    .lightbox-caption {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+    }
+    .lightbox-caption-name {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 300;
+      color: var(--bg);
+      letter-spacing: -0.3px;
+    }
+    .lightbox-caption-cat {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(248,246,241,0.5);
+      margin-top: 4px;
+    }
+    .lightbox-counter {
+      font-size: 12px;
+      color: rgba(248,246,241,0.4);
+      margin-top: 8px;
+    }
+
+    /* ── Experience Timeline ──────────────────────── */
+    #experience { background: var(--bg2); }
+
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 0;
+      width: 1px;
+      background: var(--line);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 3.5rem 2.5rem;
+    }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -4px; top: 8px;
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg2);
+    }
+
+    .timeline-period {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--ink3);
+      margin-bottom: 0.5rem;
+    }
+    .timeline-company {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 400;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.25rem;
+    }
+    .timeline-role {
+      font-size: 13px;
+      color: var(--ink2);
+      margin-bottom: 1rem;
+    }
+    .timeline-bullets { list-style: none; }
+    .timeline-bullets li {
+      font-size: 14px;
+      color: var(--ink2);
+      padding: 4px 0;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .timeline-bullets li::before {
+      content: '–';
+      color: var(--ink3);
+      flex-shrink: 0;
+    }
+
+    /* ── Contact ──────────────────────────────────── */
+    #contact {
+      text-align: center;
+      padding: 7rem 3rem;
+    }
+
+    .contact-big {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 7vw, 88px);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 2.5rem;
+    }
+    .contact-big em { font-style: italic; color: var(--ink2); }
+
+    .contact-links {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .contact-tag {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      border: 1px solid var(--line);
+      color: var(--ink2);
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .contact-tag:hover { border-color: var(--ink); color: var(--ink); background: var(--bg2); }
+
+    .contact-email {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--ink2);
+      letter-spacing: 0.5px;
+    }
+    .contact-email a { border-bottom: 1px solid var(--line); transition: color 0.2s, border-color 0.2s; }
+    .contact-email a:hover { color: var(--ink); border-color: var(--ink); }
+
+    /* ── Footer ───────────────────────────────────── */
+    footer {
+      padding: 2rem 3rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer p { font-size: 12px; color: var(--ink3); letter-spacing: 0.5px; }
+
+    /* ── Cookie banner ────────────────────────────── */
+    .cookie-bar {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      z-index: 200;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 12px;
+      max-width: 520px;
+      width: calc(100% - 4rem);
+      transition: transform 0.5s var(--ease-out);
+      opacity: 0.97;
+    }
+    .cookie-bar.show { transform: translateX(-50%) translateY(0); }
+    .cookie-bar p { flex: 1; color: rgba(248,246,241,0.75); line-height: 1.5; }
+    .cookie-bar p a { color: rgba(248,246,241,0.9); text-decoration: underline; }
+    .cookie-btns { display: flex; gap: 8px; flex-shrink: 0; }
+    .cookie-btn {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      border: 1px solid rgba(248,246,241,0.3);
+      background: transparent;
+      color: var(--bg);
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .cookie-btn.accept { background: var(--bg); color: var(--ink); border-color: var(--bg); }
+    .cookie-btn:hover { background: rgba(248,246,241,0.15); }
+    .cookie-btn.accept:hover { background: rgba(248,246,241,0.85); }
+
+    /* ── Responsive ───────────────────────────────── */
+    @media (max-width: 768px) {
+      nav { padding: 0 1.5rem; }
+      .nav-links { display: none; }
+      #hero { padding: 0 1.5rem 4rem; }
+      .hero-title { letter-spacing: -1px; }
+      .hero-bottom { flex-direction: column; align-items: flex-start; }
+      section { padding: 4rem 1.5rem; }
+      #cases { padding-left: 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .case-card { flex: 0 0 85%; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+
+<!-- Navigation -->
+<nav id="main-nav">
+  <a href="#hero" class="nav-logo">seu.nome</a>
+  <ul class="nav-links">
+    <li><a href="#about" data-i18n="nav_about">Sobre</a></li>
+    <li><a href="#cases" data-i18n="nav_cases">Cases</a></li>
+    <li><a href="#portfolio" data-i18n="nav_portfolio">Portfólio</a></li>
+    <li><a href="#experience" data-i18n="nav_exp">Experiência</a></li>
+    <li><a href="#contact" data-i18n="nav_contact">Contato</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="lang-btn active" id="btn-pt" onclick="setLang('pt')">PT</button>
+    <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="hero-tag reveal" data-i18n="hero_tag">Designer & Ilustrador</div>
+  <h1 class="hero-title reveal reveal-delay-1">
+    Criando imagens<br>que <em>ficam</em><br>na memória
+  </h1>
+  <div class="hero-bottom reveal reveal-delay-2">
+    <p class="hero-desc" data-i18n="hero_desc">
+      Trabalhos em identidade visual, ilustração e design editorial.
+      Disponível para projetos remotos e colaborações.
+    </p>
+    <div class="hero-ctas">
+      <a href="#cases" class="btn" data-i18n="hero_cta1">Ver trabalhos</a>
+      <a href="#contact" class="btn filled" data-i18n="hero_cta2">Conversar</a>
+    </div>
+  </div>
+  <div class="hero-scroll reveal reveal-delay-3">scroll</div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="section-label reveal" data-i18n="about_label">Quem sou</div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <h2 class="section-title" data-i18n="about_title">Sobre</h2>
+      <p data-i18n="about_p1">Designer e ilustrador com foco em identidade visual, design editorial e ilustração digital. Combino sensibilidade estética com pensamento estratégico para criar projetos que comunicam com precisão e personalidade.</p>
+      <p data-i18n="about_p2">Acredito que bom design parte de perguntas certas — não de respostas prontas. Cada projeto começa com escuta, pesquisa e intenção clara antes de qualquer traço.</p>
+      <br>
+      <a href="#contact" class="btn" data-i18n="about_cta">Trabalhar juntos →</a>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h4 data-i18n="skills_design">Design</h4>
+          <ul>
+            <li>Identidade Visual</li>
+            <li>Ilustração Digital</li>
+            <li>Design Editorial</li>
+            <li>Embalagem</li>
+            <li>Tipografia</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h4 data-i18n="skills_tools">Ferramentas</h4>
+          <ul>
+            <li>Adobe Illustrator</li>
+            <li>Adobe Photoshop</li>
+            <li>Figma</li>
+            <li>Procreate</li>
+            <li>After Effects</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h4 data-i18n="skills_areas">Áreas</h4>
+          <ul>
+            <li>Branding</li>
+            <li>Motion 2D</li>
+            <li>Lettering</li>
+            <li>Print</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h4 data-i18n="skills_lang">Idiomas</h4>
+          <ul>
+            <li data-i18n="lang_pt">Português — Nativo</li>
+            <li data-i18n="lang_en">Inglês — Intermediário</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Cases carousel -->
+<section id="cases">
+  <div class="cases-header">
+    <div>
+      <div class="section-label reveal" data-i18n="cases_label">Trabalhos selecionados</div>
+      <h2 class="section-title reveal" data-i18n="cases_title">Success Cases</h2>
+    </div>
+    <div class="carousel-controls reveal">
+      <button class="carousel-btn" id="cases-prev" aria-label="anterior">&#8592;</button>
+      <button class="carousel-btn" id="cases-next" aria-label="próximo">&#8594;</button>
+    </div>
+  </div>
+  <div class="carousel-track-wrap">
+    <div class="carousel-track" id="cases-track">
+
+      <div class="case-card" data-lightbox="0">
+        <div class="case-img">
+          <div class="case-img-placeholder">①</div>
+          <div class="case-overlay">
+            <button class="case-overlay-btn" data-i18n="btn_view">Ver projeto</button>
+          </div>
+        </div>
+        <div class="case-meta">
+          <span class="case-category" data-i18n="cat_brand">Identidade Visual</span>
+          <span class="case-year">2024</span>
+        </div>
+        <div class="case-name">Marca Café Origem</div>
+      </div>
+
+      <div class="case-card" data-lightbox="1">
+        <div class="case-img">
+          <div class="case-img-placeholder">②</div>
+          <div class="case-overlay">
+            <button class="case-overlay-btn" data-i18n="btn_view">Ver projeto</button>
+          </div>
+        </div>
+        <div class="case-meta">
+          <span class="case-category" data-i18n="cat_illus">Ilustração</span>
+          <span class="case-year">2024</span>
+        </div>
+        <div class="case-name">Série Urbana</div>
+      </div>
+
+      <div class="case-card" data-lightbox="2">
+        <div class="case-img">
+          <div class="case-img-placeholder">③</div>
+          <div class="case-overlay">
+            <button class="case-overlay-btn" data-i18n="btn_view">Ver projeto</button>
+          </div>
+        </div>
+        <div class="case-meta">
+          <span class="case-category" data-i18n="cat_edit">Editorial</span>
+          <span class="case-year">2023</span>
+        </div>
+        <div class="case-name">Revista Bienal</div>
+      </div>
+
+      <div class="case-card" data-lightbox="3">
+        <div class="case-img">
+          <div class="case-img-placeholder">④</div>
+          <div class="case-overlay">
+            <button class="case-overlay-btn" data-i18n="btn_view">Ver projeto</button>
+          </div>
+        </div>
+        <div class="case-meta">
+          <span class="case-category" data-i18n="cat_pack">Embalagem</span>
+          <span class="case-year">2023</span>
+        </div>
+        <div class="case-name">Linha Semente</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Portfolio gallery -->
+<section id="portfolio">
+  <div class="section-label reveal" data-i18n="port_label">Trabalhos gerais</div>
+  <h2 class="section-title reveal" data-i18n="port_title">Portfólio</h2>
+
+  <div class="filter-bar reveal">
+    <button data-filter="all" class="active" data-i18n="filter_all">Todos</button>
+    <button data-filter="branding" data-i18n="filter_brand">Branding</button>
+    <button data-filter="ilustracao" data-i18n="filter_illus">Ilustração</button>
+    <button data-filter="editorial" data-i18n="filter_edit">Editorial</button>
+  </div>
+
+  <div class="gallery-grid" id="gallery">
+
+    <div class="gallery-item reveal" data-cat="branding" data-index="0">
+      <div class="gallery-thumb">
+        <div class="gallery-thumb-placeholder">A</div>
+        <div class="gallery-hover">
+          <button class="gallery-hover-btn" title="expandir">+</button>
+          <button class="gallery-hover-btn open-lb" title="ver" data-lb-index="0">↗</button>
+        </div>
+      </div>
+      <div class="gallery-info">
+        <div class="gallery-name">Café Origem</div>
+        <div class="gallery-cat">Branding</div>
+      </div>
+    </div>
+
+    <div class="gallery-item reveal reveal-delay-1" data-cat="ilustracao" data-index="1">
+      <div class="gallery-thumb">
+        <div class="gallery-thumb-placeholder">B</div>
+        <div class="gallery-hover">
+          <button class="gallery-hover-btn">+</button>
+          <button class="gallery-hover-btn open-lb" data-lb-index="1">↗</button>
+        </div>
+      </div>
+      <div class="gallery-info">
+        <div class="gallery-name">Cidade Viva</div>
+        <div class="gallery-cat">Ilustração</div>
+      </div>
+    </div>
+
+    <div class="gallery-item reveal reveal-delay-2" data-cat="editorial" data-index="2">
+      <div class="gallery-thumb">
+        <div class="gallery-thumb-placeholder">C</div>
+        <div class="gallery-hover">
+          <button class="gallery-hover-btn">+</button>
+          <button class="gallery-hover-btn open-lb" data-lb-index="2">↗</button>
+        </div>
+      </div>
+      <div class="gallery-info">
+        <div class="gallery-name">Bienal SP</div>
+        <div class="gallery-cat">Editorial</div>
+      </div>
+    </div>
+
+    <div class="gallery-item reveal" data-cat="branding" data-index="3">
+      <div class="gallery-thumb">
+        <div class="gallery-thumb-placeholder">D</div>
+        <div class="gallery-hover">
+          <button class="gallery-hover-btn">+</button>
+          <button class="gallery-hover-btn open-lb" data-lb-index="3">↗</button>
+        </div>
+      </div>
+      <div class="gallery-info">
+        <div class="gallery-name">Linha Semente</div>
+        <div class="gallery-cat">Branding</div>
+      </div>
+    </div>
+
+    <div class="gallery-item reveal reveal-delay-1" data-cat="ilustracao" data-index="4">
+      <div class="gallery-thumb">
+        <div class="gallery-thumb-placeholder">E</div>
+        <div class="gallery-hover">
+          <button class="gallery-hover-btn">+</button>
+          <button class="gallery-hover-btn open-lb" data-lb-index="4">↗</button>
+        </div>
+      </div>
+      <div class="gallery-info">
+        <div class="gallery-name">Retratos 2023</div>
+        <div class="gallery-cat">Ilustração</div>
+      </div>
+    </div>
+
+    <div class="gallery-item reveal reveal-delay-2" data-cat="editorial" data-index="5">
+      <div class="gallery-thumb">
+        <div class="gallery-thumb-placeholder">F</div>
+        <div class="gallery-hover">
+          <button class="gallery-hover-btn">+</button>
+          <button class="gallery-hover-btn open-lb" data-lb-index="5">↗</button>
+        </div>
+      </div>
+      <div class="gallery-info">
+        <div class="gallery-name">Catálogo Mostra</div>
+        <div class="gallery-cat">Editorial</div>
+      </div>
+    </div>
+
+    <div class="gallery-item reveal" data-cat="branding" data-index="6">
+      <div class="gallery-thumb">
+        <div class="gallery-thumb-placeholder">G</div>
+        <div class="gallery-hover">
+          <button class="gallery-hover-btn">+</button>
+          <button class="gallery-hover-btn open-lb" data-lb-index="6">↗</button>
+        </div>
+      </div>
+      <div class="gallery-info">
+        <div class="gallery-name">Studio Fauna</div>
+        <div class="gallery-cat">Branding</div>
+      </div>
+    </div>
+
+    <div class="gallery-item reveal reveal-delay-1" data-cat="ilustracao" data-index="7">
+      <div class="gallery-thumb">
+        <div class="gallery-thumb-placeholder">H</div>
+        <div class="gallery-hover">
+          <button class="gallery-hover-btn">+</button>
+          <button class="gallery-hover-btn open-lb" data-lb-index="7">↗</button>
+        </div>
+      </div>
+      <div class="gallery-info">
+        <div class="gallery-name">Almanaque</div>
+        <div class="gallery-cat">Ilustração</div>
+      </div>
+    </div>
+
+    <div class="gallery-item reveal reveal-delay-2" data-cat="editorial" data-index="8">
+      <div class="gallery-thumb">
+        <div class="gallery-thumb-placeholder">I</div>
+        <div class="gallery-hover">
+          <button class="gallery-hover-btn">+</button>
+          <button class="gallery-hover-btn open-lb" data-lb-index="8">↗</button>
+        </div>
+      </div>
+      <div class="gallery-info">
+        <div class="gallery-name">Fanzine Corpo</div>
+        <div class="gallery-cat">Editorial</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience">
+  <div class="section-label reveal" data-i18n="exp_label">Trajetória</div>
+  <h2 class="section-title reveal" data-i18n="exp_title">Experiência</h2>
+  <div class="timeline">
+
+    <div class="timeline-item reveal">
+      <div class="timeline-period">2023 – Atual</div>
+      <div class="timeline-company" data-i18n="exp1_company">Estúdio Próprio</div>
+      <div class="timeline-role" data-i18n="exp1_role">Designer & Ilustrador Freelance</div>
+      <ul class="timeline-bullets">
+        <li data-i18n="exp1_b1">Identidade visual para pequenas marcas e empreendedores criativos</li>
+        <li data-i18n="exp1_b2">Ilustrações editoriais para revistas e publicações independentes</li>
+        <li data-i18n="exp1_b3">Direção de arte em projetos de embalagem e print</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-period">2021 – 2023</div>
+      <div class="timeline-company" data-i18n="exp2_company">Agência Nome</div>
+      <div class="timeline-role" data-i18n="exp2_role">Designer Gráfico</div>
+      <ul class="timeline-bullets">
+        <li data-i18n="exp2_b1">Criação de materiais gráficos para campanhas digitais e impressas</li>
+        <li data-i18n="exp2_b2">Desenvolvimento de sistemas de identidade visual para clientes de médio porte</li>
+        <li data-i18n="exp2_b3">Colaboração com equipes de marketing e produção</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-period">2019 – 2021</div>
+      <div class="timeline-company" data-i18n="exp3_company">Estúdio Coletivo</div>
+      <div class="timeline-role" data-i18n="exp3_role">Assistente de Design</div>
+      <ul class="timeline-bullets">
+        <li data-i18n="exp3_b1">Suporte na produção de identidades visuais e materiais impressos</li>
+        <li data-i18n="exp3_b2">Criação de ilustrações para redes sociais e campanhas</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="section-label reveal" style="justify-content:center" data-i18n="contact_label">Vamos conversar</div>
+  <h2 class="contact-big reveal">
+    Tem um projeto<br><em>em mente?</em>
+  </h2>
+  <div class="contact-links reveal reveal-delay-1">
+    <a href="https://behance.net" class="contact-tag" target="_blank">Behance</a>
+    <a href="https://linkedin.com" class="contact-tag" target="_blank">LinkedIn</a>
+    <a href="https://instagram.com" class="contact-tag" target="_blank">Instagram</a>
+    <a href="https://wa.me/5534999999999" class="contact-tag" target="_blank">WhatsApp</a>
+  </div>
+  <p class="contact-email reveal reveal-delay-2" data-i18n="contact_email">
+    Ou me escreva em <a href="mailto:seunome@email.com">seunome@email.com</a>
+  </p>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 Seu Nome</p>
+  <p data-i18n="footer_built">Desenvolvido com HTML puro · GitHub Pages</p>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <button class="lightbox-close" id="lb-close" aria-label="fechar">✕</button>
+  <button class="lightbox-nav lightbox-prev" id="lb-prev" aria-label="anterior">&#8592;</button>
+  <div class="lightbox-inner">
+    <div class="lightbox-placeholder" id="lb-placeholder"></div>
+  </div>
+  <button class="lightbox-nav lightbox-next" id="lb-next" aria-label="próximo">&#8594;</button>
+  <div class="lightbox-caption">
+    <div class="lightbox-caption-name" id="lb-name"></div>
+    <div class="lightbox-caption-cat" id="lb-cat"></div>
+    <div class="lightbox-counter" id="lb-counter"></div>
+  </div>
+</div>
+
+<!-- Cookie banner -->
+<div class="cookie-bar" id="cookie-bar">
+  <p data-i18n="cookie_text">Uso cookies para analisar o tráfego e melhorar a experiência. Nenhum dado é vendido a terceiros.</p>
+  <div class="cookie-btns">
+    <button class="cookie-btn" onclick="dismissCookie()" data-i18n="cookie_decline">Recusar</button>
+    <button class="cookie-btn accept" onclick="dismissCookie()" data-i18n="cookie_accept">Aceitar</button>
+  </div>
+</div>
+
+<script>
+  /* ── i18n ──────────────────────────────────────── */
+  const translations = {
+    pt: {
+      nav_about: 'Sobre', nav_cases: 'Cases', nav_portfolio: 'Portfólio',
+      nav_exp: 'Experiência', nav_contact: 'Contato',
+      hero_tag: 'Designer & Ilustrador',
+      hero_desc: 'Trabalhos em identidade visual, ilustração e design editorial. Disponível para projetos remotos e colaborações.',
+      hero_cta1: 'Ver trabalhos', hero_cta2: 'Conversar',
+      about_label: 'Quem sou', about_title: 'Sobre',
+      about_p1: 'Designer e ilustrador com foco em identidade visual, design editorial e ilustração digital. Combino sensibilidade estética com pensamento estratégico para criar projetos que comunicam com precisão e personalidade.',
+      about_p2: 'Acredito que bom design parte de perguntas certas — não de respostas prontas. Cada projeto começa com escuta, pesquisa e intenção clara antes de qualquer traço.',
+      about_cta: 'Trabalhar juntos →',
+      skills_design: 'Design', skills_tools: 'Ferramentas',
+      skills_areas: 'Áreas', skills_lang: 'Idiomas',
+      lang_pt: 'Português — Nativo', lang_en: 'Inglês — Intermediário',
+      cases_label: 'Trabalhos selecionados', cases_title: 'Success Cases',
+      btn_view: 'Ver projeto',
+      cat_brand: 'Identidade Visual', cat_illus: 'Ilustração',
+      cat_edit: 'Editorial', cat_pack: 'Embalagem',
+      port_label: 'Trabalhos gerais', port_title: 'Portfólio',
+      filter_all: 'Todos', filter_brand: 'Branding',
+      filter_illus: 'Ilustração', filter_edit: 'Editorial',
+      exp_label: 'Trajetória', exp_title: 'Experiência',
+      exp1_company: 'Estúdio Próprio', exp1_role: 'Designer & Ilustrador Freelance',
+      exp1_b1: 'Identidade visual para pequenas marcas e empreendedores criativos',
+      exp1_b2: 'Ilustrações editoriais para revistas e publicações independentes',
+      exp1_b3: 'Direção de arte em projetos de embalagem e print',
+      exp2_company: 'Agência Nome', exp2_role: 'Designer Gráfico',
+      exp2_b1: 'Criação de materiais gráficos para campanhas digitais e impressas',
+      exp2_b2: 'Desenvolvimento de sistemas de identidade visual para clientes de médio porte',
+      exp2_b3: 'Colaboração com equipes de marketing e produção',
+      exp3_company: 'Estúdio Coletivo', exp3_role: 'Assistente de Design',
+      exp3_b1: 'Suporte na produção de identidades visuais e materiais impressos',
+      exp3_b2: 'Criação de ilustrações para redes sociais e campanhas',
+      contact_label: 'Vamos conversar',
+      contact_email: 'Ou me escreva em',
+      footer_built: 'Desenvolvido com HTML puro · GitHub Pages',
+      cookie_text: 'Uso cookies para analisar o tráfego e melhorar a experiência. Nenhum dado é vendido a terceiros.',
+      cookie_decline: 'Recusar', cookie_accept: 'Aceitar',
+    },
+    en: {
+      nav_about: 'About', nav_cases: 'Cases', nav_portfolio: 'Portfolio',
+      nav_exp: 'Experience', nav_contact: 'Contact',
+      hero_tag: 'Designer & Illustrator',
+      hero_desc: 'Works in visual identity, illustration and editorial design. Available for remote projects and collaborations.',
+      hero_cta1: 'View works', hero_cta2: "Let's talk",
+      about_label: 'Who I am', about_title: 'About',
+      about_p1: 'Designer and illustrator focused on visual identity, editorial design and digital illustration. I combine aesthetic sensibility with strategic thinking to create projects that communicate with precision and personality.',
+      about_p2: 'I believe good design starts from the right questions — not ready-made answers. Every project begins with listening, research and clear intention before any line is drawn.',
+      about_cta: 'Work together →',
+      skills_design: 'Design', skills_tools: 'Tools',
+      skills_areas: 'Areas', skills_lang: 'Languages',
+      lang_pt: 'Portuguese — Native', lang_en: 'English — Intermediate',
+      cases_label: 'Selected works', cases_title: 'Success Cases',
+      btn_view: 'View project',
+      cat_brand: 'Visual Identity', cat_illus: 'Illustration',
+      cat_edit: 'Editorial', cat_pack: 'Packaging',
+      port_label: 'General works', port_title: 'Portfolio',
+      filter_all: 'All', filter_brand: 'Branding',
+      filter_illus: 'Illustration', filter_edit: 'Editorial',
+      exp_label: 'Journey', exp_title: 'Experience',
+      exp1_company: 'Own Studio', exp1_role: 'Freelance Designer & Illustrator',
+      exp1_b1: 'Visual identity for small brands and creative entrepreneurs',
+      exp1_b2: 'Editorial illustrations for magazines and independent publications',
+      exp1_b3: 'Art direction in packaging and print projects',
+      exp2_company: 'Agency Name', exp2_role: 'Graphic Designer',
+      exp2_b1: 'Creation of graphic materials for digital and print campaigns',
+      exp2_b2: 'Development of visual identity systems for mid-sized clients',
+      exp2_b3: 'Collaboration with marketing and production teams',
+      exp3_company: 'Collective Studio', exp3_role: 'Design Assistant',
+      exp3_b1: 'Support in producing visual identities and printed materials',
+      exp3_b2: 'Creation of illustrations for social media and campaigns',
+      contact_label: "Let's talk",
+      contact_email: 'Or write to me at',
+      footer_built: 'Built with plain HTML · GitHub Pages',
+      cookie_text: 'I use cookies to analyze traffic and improve the experience. No data is sold to third parties.',
+      cookie_decline: 'Decline', cookie_accept: 'Accept',
+    }
+  };
+
+  let currentLang = 'pt';
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.getElementById('btn-pt').classList.toggle('active', lang === 'pt');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    const t = translations[lang];
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.dataset.i18n;
+      if (t[key] !== undefined) el.textContent = t[key];
+    });
+    // Update hero title
+    const title = document.querySelector('.hero-title');
+    if (lang === 'en') {
+      title.innerHTML = 'Creating images<br>that <em>stay</em><br>in memory';
+    } else {
+      title.innerHTML = 'Criando imagens<br>que <em>ficam</em><br>na memória';
+    }
+    // Update contact email text
+    document.querySelector('.contact-email').innerHTML =
+      `${t.contact_email} <a href="mailto:seunome@email.com">seunome@email.com</a>`;
+  }
+
+  /* ── Custom cursor ─────────────────────────────── */
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button, [data-filter], .case-card, .gallery-item').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('grow'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('grow'));
+  });
+
+  /* ── Nav scroll state ──────────────────────────── */
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  /* ── Scroll reveal ─────────────────────────────── */
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // Trigger hero immediately
+  setTimeout(() => {
+    document.querySelectorAll('#hero .reveal').forEach(el => el.classList.add('visible'));
+  }, 100);
+
+  /* ── Cases Carousel ────────────────────────────── */
+  const track = document.getElementById('cases-track');
+  let caseIndex = 0;
+
+  function slideCases(dir) {
+    const cards = track.querySelectorAll('.case-card');
+    const max = cards.length - 2;
+    caseIndex = Math.max(0, Math.min(caseIndex + dir, max));
+    const w = cards[0].offsetWidth + 24; // gap
+    track.style.transform = `translateX(-${caseIndex * w}px)`;
+  }
+
+  document.getElementById('cases-prev').addEventListener('click', () => slideCases(-1));
+  document.getElementById('cases-next').addEventListener('click', () => slideCases(1));
+
+  // Touch/drag
+  let startX = 0;
+  track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', e => {
+    const diff = startX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) slideCases(diff > 0 ? 1 : -1);
+  });
+
+  /* ── Portfolio filter ──────────────────────────── */
+  document.querySelectorAll('[data-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('.gallery-item').forEach(item => {
+        if (filter === 'all' || item.dataset.cat === filter) {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  /* ── Lightbox ──────────────────────────────────── */
+  const galleryData = [
+    { name: 'Café Origem', cat: 'Branding', letter: 'A' },
+    { name: 'Cidade Viva', cat: 'Ilustração', letter: 'B' },
+    { name: 'Bienal SP', cat: 'Editorial', letter: 'C' },
+    { name: 'Linha Semente', cat: 'Branding', letter: 'D' },
+    { name: 'Retratos 2023', cat: 'Ilustração', letter: 'E' },
+    { name: 'Catálogo Mostra', cat: 'Editorial', letter: 'F' },
+    { name: 'Studio Fauna', cat: 'Branding', letter: 'G' },
+    { name: 'Almanaque', cat: 'Ilustração', letter: 'H' },
+    { name: 'Fanzine Corpo', cat: 'Editorial', letter: 'I' },
+  ];
+
+  const lightbox = document.getElementById('lightbox');
+  const lbPlaceholder = document.getElementById('lb-placeholder');
+  const lbName = document.getElementById('lb-name');
+  const lbCat = document.getElementById('lb-cat');
+  const lbCounter = document.getElementById('lb-counter');
+  let lbIndex = 0;
+
+  function openLightbox(index) {
+    lbIndex = index;
+    updateLightbox();
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function updateLightbox() {
+    const item = galleryData[lbIndex];
+    lbPlaceholder.textContent = item.letter;
+    lbName.textContent = item.name;
+    lbCat.textContent = item.cat;
+    lbCounter.textContent = `${lbIndex + 1} / ${galleryData.length}`;
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('lb-close').addEventListener('click', closeLightbox);
+  document.getElementById('lb-prev').addEventListener('click', () => {
+    lbIndex = (lbIndex - 1 + galleryData.length) % galleryData.length;
+    updateLightbox();
+  });
+  document.getElementById('lb-next').addEventListener('click', () => {
+    lbIndex = (lbIndex + 1) % galleryData.length;
+    updateLightbox();
+  });
+
+  lightbox.addEventListener('click', e => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (!lightbox.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') { lbIndex = (lbIndex - 1 + galleryData.length) % galleryData.length; updateLightbox(); }
+    if (e.key === 'ArrowRight') { lbIndex = (lbIndex + 1) % galleryData.length; updateLightbox(); }
+  });
+
+  // Open from gallery
+  document.querySelectorAll('.open-lb').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      openLightbox(parseInt(btn.dataset.lbIndex));
+    });
+  });
+
+  // Open from cases
+  document.querySelectorAll('.case-card').forEach(card => {
+    card.addEventListener('click', () => {
+      openLightbox(parseInt(card.dataset.lightbox));
+    });
+  });
+
+  /* ── Cookie banner ─────────────────────────────── */
+  function dismissCookie() {
+    document.getElementById('cookie-bar').style.transform = 'translateX(-50%) translateY(200px)';
+    document.getElementById('cookie-bar').style.opacity = '0';
+  }
+  if (!localStorage.getItem('cookie_ok')) {
+    setTimeout(() => {
+      document.getElementById('cookie-bar').classList.add('show');
+    }, 2000);
+  }
+  document.querySelectorAll('.cookie-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      localStorage.setItem('cookie_ok', '1');
+    });
+  });
+</script>
+</body>
+</html>
